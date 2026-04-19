@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5/themes.css" rel="stylesheet" type="text/css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    <main class="h-screen w-full bg-slate-100 py-2.5">
+        <section class="min-h-96 bg-white max-w-sm mx-auto rounded-xl shadow-md border border-gray-200 p-2">
+
+            <!-- Current Balance Section -->
+             <div class="p-2.5 border-b border-gray-200 flex justify-between">
+                <div>
+                    <h1 class="font-bold text-2xl text-error">$ <span id="current-balance">20000</span></h1>
+                    <p class="text-xs text-gray-500">Available Balance</p>
+                </div>
+                <div>
+                    <button class="btn btn-soft border-accent rounded-xl btn-accent">Logout</button>
+
+                </div>
+             </div>
+             <!-- Heading Section -->
+             <div>
+                <h1 class="font-bold text-xl uppercase text-gray-700 text-center py-5">Welcome to Easy Bank</h1>
+             </div>
+
+             <!-- Feature Button Section -->
+              <div class="grid grid-cols-3 gap-2 ">
+                <div id="add-money-feature-btn" class="shadow-lg rounded-xl bg-amber-300 cursor-pointer border border-gray-200 p-2.5 text-xs text-center"><i class="fa-solid text-lg fa-sack-dollar text-warning mb-2"></i><br>Add Money</div>
+                <div id="cashout-feature-btn" class="shadow-lg rounded-xl cursor-pointer border border-gray-200 p-2.5 text-xs text-center"> <i class="fa-solid text-lg fa-hands-asl-interpreting text-warning mb-2"></i> <br> Cashout</div>
+                <div class="shadow-lg rounded-xl cursor-pointer border border-gray-200 p-2.5 text-xs text-center"> <i class="fa-solid text-lg fa-money-bill-transfer text-warning mb-2"></i><br> Transfer Money</div>
+                <div class="shadow-lg rounded-xl cursor-pointer border border-gray-200 p-2.5 text-xs text-center"><i class="fa-solid text-lg fa-money-check-dollar text-warning mb-2"></i> <br>Pay Bill</div>
+                <div class="shadow-lg rounded-xl cursor-pointer border border-gray-200 p-2.5 text-xs text-center"><i class="fa-solid text-lg fa-money-bill-trend-up text-warning mb-2"></i> <br> Get Bonus</div>
+                <div class="shadow-lg rounded-xl cursor-pointer border border-gray-200 p-2.5 text-xs text-center"> <i class="fa-solid text-lg fa-comments-dollar text-warning mb-2"></i> <br> Transaction</div>
+              </div>
+
+              <!-- Add Money Form -->
+             <div id="add-money-form-section" class="py-5">
+                <form class="fieldset bg-base-200 border-base-300 rounded-box w-xs border p-4 mx-auto">
+                    <h1 class="text-xl font-bold text-center">Add Money</h1>
+
+                    <select id="bank-name" class="select bg-white select-ghost">
+                        <option disabled selected>Select Bank</option>
+                        <option>Dutch Bangla</option>
+                        <option>Pubali Bank</option>
+                        <option>Islami Bank</option>
+                        <option>City Bank</option>
+                        <option>Krishi Bank</option>
+                    </select>
+                    <label class="label">Account Number</label>
+                    <input id="account-number" type="text" class="input" placeholder="Account Number" />
+
+                    <label class="label">Amount</label>
+                    <input id="amount" type="text" class="input" placeholder="Amount" />
+
+                    <label class="label">Pin</label>
+                    <input id="pin-number" type="text" class="input" placeholder="Pin" />
+                    <input id="add-money-form-btn" type="submit" class="btn btn-outline btn-accent" value="Add Money">
+                </form>
+             </div>
+
+             <!-- Cashout Form -->
+
+             <div id="cashout-form-section" class="hidden">
+                <h1>Cashout</h1>
+             </div>
+        </section>
+    </main>
+
+    <script src="src/dashboard.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</body>
+</html>
