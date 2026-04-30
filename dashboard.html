@@ -9,6 +9,58 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 </head>
 <body>
+    <header>
+        <div class="navbar bg-base-100 shadow-sm">
+  <div class="navbar-start">
+    <div class="dropdown">
+      <div tabindex="0" role="button" class="btn btn-ghost lg:hidden">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h8m-8 6h16" /> </svg>
+      </div>
+      <ul
+        tabindex="-1"
+        class="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow">
+        <li><a>Item 1</a></li>
+        
+      </ul>
+    </div>
+    <a class="btn btn-ghost text-xl">daisyUI</a>
+  </div>
+  <div class="navbar-center hidden lg:flex">
+    <ul class="menu menu-horizontal px-1">
+      <li><a>Item 1</a></li>
+      <li><a>Item 3</a></li>
+    </ul>
+  </div>
+  <div class="navbar-end">
+    <a class="btn">$<span>0</span></a>
+  </div>
+
+  <div class="flex gap-2">
+    
+    <div class="dropdown dropdown-end">
+      <div tabindex="0" role="button" class="btn btn-ghost btn-circle avatar">
+        <div class="w-10 rounded-full">
+          <img
+            alt="Tailwind CSS Navbar component"
+            src="https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp" />
+        </div>
+      </div>
+      <ul
+        tabindex="-1"
+        class="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow">
+        <li>
+          <a class="justify-between">
+            Profile
+            <span class="badge">New</span>
+          </a>
+        </li>
+        <li><a>Settings</a></li>
+        <li><a>Logout</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+    </header>
     <main class="h-screen w-full bg-slate-100 py-2.5">
         <section class="min-h-96 bg-white max-w-sm mx-auto rounded-xl shadow-md border border-gray-200 p-2">
 
@@ -19,7 +71,7 @@
                     <p class="text-xs text-gray-500">Available Balance</p>
                 </div>
                 <div>
-                    <button class="btn btn-soft border-accent rounded-xl btn-accent">Logout</button>
+                    <button class="btn btn-soft border-accent rounded-xl btn-accent"> <a href="/index.html">Logout</a></button>
 
                 </div>
              </div>
@@ -32,10 +84,10 @@
               <div class="grid grid-cols-3 gap-2 ">
                 <div id="add-money-feature-btn" class="shadow-lg rounded-xl bg-amber-300 cursor-pointer border border-gray-200 p-2.5 text-xs text-center"><i class="fa-solid text-lg fa-sack-dollar text-warning mb-2"></i><br>Add Money</div>
                 <div id="cashout-feature-btn" class="shadow-lg rounded-xl cursor-pointer border border-gray-200 p-2.5 text-xs text-center"> <i class="fa-solid text-lg fa-hands-asl-interpreting text-warning mb-2"></i> <br> Cashout</div>
-                <div class="shadow-lg rounded-xl cursor-pointer border border-gray-200 p-2.5 text-xs text-center"> <i class="fa-solid text-lg fa-money-bill-transfer text-warning mb-2"></i><br> Transfer Money</div>
+                <div  class="shadow-lg rounded-xl cursor-pointer border border-gray-200 p-2.5 text-xs text-center"> <i class="fa-solid text-lg fa-money-bill-transfer text-warning mb-2"></i><br> Transfer Money</div>
                 <div class="shadow-lg rounded-xl cursor-pointer border border-gray-200 p-2.5 text-xs text-center"><i class="fa-solid text-lg fa-money-check-dollar text-warning mb-2"></i> <br>Pay Bill</div>
                 <div class="shadow-lg rounded-xl cursor-pointer border border-gray-200 p-2.5 text-xs text-center"><i class="fa-solid text-lg fa-money-bill-trend-up text-warning mb-2"></i> <br> Get Bonus</div>
-                <div class="shadow-lg rounded-xl cursor-pointer border border-gray-200 p-2.5 text-xs text-center"> <i class="fa-solid text-lg fa-comments-dollar text-warning mb-2"></i> <br> Transaction</div>
+                <div id="transaction-btn" class="shadow-lg rounded-xl cursor-pointer border border-gray-200 p-2.5 text-xs text-center"> <i class="fa-solid text-lg fa-comments-dollar text-warning mb-2"></i> <br> Transaction</div>
               </div>
 
               <!-- Add Money Form -->
@@ -65,11 +117,42 @@
 
              <!-- Cashout Form -->
 
-             <div id="cashout-form-section" class="hidden">
-                <h1>Cashout</h1>
+             <div id="cashout-form" class="py-5 hidden">
+                <form class="fieldset bg-base-200 border-base-300 rounded-box w-xs border p-4 mx-auto">
+                    <h1 class="text-xl font-bold text-center">Cashout</h1>
+
+                    
+                    <label class="label">Agent Number</label>
+                    <input id="agent-account-number" type="text" class="input" placeholder="Agent Number" />
+
+                    <label class="label">Amount</label>
+                    <input id="cashout-amount" type="text" class="input" placeholder="Amount" />
+
+                    <label class="label">Pin</label>
+                    <input id="cashout-pin-number" type="text" class="input" placeholder="Pin" />
+                    <input id="cashout-btn" type="submit" class="btn btn-outline btn-accent" value="Cashout">
+                </form>
              </div>
+
+             <!-- Transaction Section -->
+              <div id="transaction-section" class="hidden">
+                
+              </div>
         </section>
     </main>
+
+    <!-- You can open the modal using ID.showModal() method -->
+
+<dialog id="my_modal_3" class="modal">
+  <div class="modal-box">
+    <form method="dialog">
+      <button class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2">✕</button>
+    </form>
+    <p id="popup-text">
+
+    </p>
+  </div>
+</dialog>
 
     <script src="src/dashboard.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
